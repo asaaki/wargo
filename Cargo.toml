@@ -4,7 +4,6 @@ description = "cargo's evil twin to work with projects in the twilight zone of W
 version = "0.5.0"
 edition = "2024"
 readme = "README.md"
-homepage = "https://github.com/asaaki/wargo"
 repository = "https://github.com/asaaki/wargo"
 categories = [
   "command-line-utilities",
@@ -37,7 +36,7 @@ strip = true
 anyhow = "1.0.105"
 cargo_metadata = "0.23.1"
 cprint = { version = "1.0.0", features = ["ceprint"] }
-dirs = "6.0.0"
+dirs = "7.0.0"
 filetime = "0.2.30"
 globwalk = "0.9.1"
 indicatif = "0.18.6"
