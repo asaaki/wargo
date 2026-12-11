@@ -10,7 +10,6 @@
 use anyhow::Context;
 use cargo_metadata::{Message, MetadataCommand, TargetKind};
 use cprint::cprintln;
-use filetime::{FileTime, set_symlink_file_times};
 use globwalk::DirEntry;
 use serde::Deserialize;
 use std::{
@@ -366,8 +365,9 @@ where
         let dst_path = &dest_dir.as_ref().to_path_buf().join(prj_path);
 
         let metadata = entry.metadata()?;
-        let mtime = FileTime::from_last_modification_time(&metadata);
-        let atime = FileTime::from_last_access_time(&metadata);
+        let times = fs::FileTimes::new()
+            .set_modified(metadata.modified()?)
+            .set_accessed(metadata.accessed()?);
 
         if is_dir {
             fs::create_dir_all(dst_path).context("Directory creation failed")?;
@@ -383,7 +383,7 @@ where
             })?;
         }
 
-        set_symlink_file_times(dst_path, atime, mtime).with_context(|| {
+        fs::set_times_nofollow(dst_path, times).with_context(|| {
             format!("Setting file timestamps failed for {}", dst_path.display())
         })?;
     }

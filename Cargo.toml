@@ -37,7 +37,6 @@ anyhow = "1.0.105"
 cargo_metadata = "0.23.1"
 cprint = { version = "1.0.0", features = ["ceprint"] }
 dirs = "7.0.0"
-filetime = "0.2.30"
 globwalk = "0.9.1"
 indicatif = "0.18.6"
 serde = { version = "1.0.230", features = ["derive"] }
